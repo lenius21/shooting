@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Circle Shooter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- MAIN MENU -->
+  <div id="menu" class="panel">
+    <h1>Circle Shooter</h1>
+    <p class="subtitle">Survive waves of red circles — aim with mouse, shoot with Space</p>
+    <div class="btn-row">
+      <button id="startBtn" class="btn primary">Start Game</button>
+      <button id="shopBtn" class="btn secondary">Shop</button>
+    </div>
+    <small class="hint">WASD to move · Space to shoot · Click = aim</small>
+  </div>
+
+  <!-- SHOP -->
+  <div id="shop" class="panel" style="display:none;">
+    <h2>Shop</h2>
+    <p>Coins: <span id="coinDisplay">0</span></p>
+    <div class="shop-grid">
+      <div class="shop-item">
+        <div class="shop-icon">🎯</div>
+        <div class="shop-info">
+          <strong>Sniper</strong>
+          <div>+ Higher range</div>
+          <button onclick="buyClass('Sniper', 20)" class="btn small">Buy 20</button>
+        </div>
+      </div>
+      <div class="shop-item">
+        <div class="shop-icon">🛡️</div>
+        <div class="shop-info">
+          <strong>Tank</strong>
+          <div>+ More HP</div>
+          <button onclick="buyClass('Tank', 30)" class="btn small">Buy 30</button>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button id="shopBackBtn" class="btn tertiary">Back</button>
+    </div>
+  </div>
+
+  <!-- GAME CANVAS -->
+  <canvas id="gameCanvas" style="display:none;"></canvas>
+
+  <!-- DEATH SCREEN -->
+  <div id="deathScreen" class="panel" style="display:none;">
+    <h2>You Died!</h2>
+    <p id="deathMessage">Wave reached: 0</p>
+    <div class="btn-row">
+      <button id="deathBackBtn" class="btn primary">Back to Menu</button>
+      <button id="restartBtn" class="btn secondary">Restart</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
